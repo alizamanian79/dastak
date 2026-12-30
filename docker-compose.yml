@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
   caddy:
     image: caddy:2-alpine
-    command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN in .env} --to app:3000
+    command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN in .env} --to app:1379
     ports: ["80:80", "443:443"]
     volumes: ["caddy_data:/data"]
     depends_on: [app]

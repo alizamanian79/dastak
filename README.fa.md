@@ -48,8 +48,22 @@ pm.environment.set('token', pm.response.json().access_token);
 git clone https://github.com/USERNAME/dastak.git
 cd dastak
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:1379
 ```
+
+### اجرای ایمیج داکر
+
+```bash
+docker run -d -p 127.0.0.1:1379:1379 alizamanian/dastak:latest
+```
+
+`http://localhost:1379` — `admin` / `admin`
+
+```bash
+docker run -d -p 1379:1379 -e APP_USER=myuser -e APP_PASSWORD=a-strong-password alizamanian/dastak:latest
+```
+
+### Docker Compose
 
 ```bash
 cp .env.example .env   # DOMAIN, APP_USER, APP_PASSWORD

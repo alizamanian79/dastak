@@ -10,10 +10,12 @@ RUN npm run build
 
 FROM ${NODE_IMAGE}
 WORKDIR /app
-ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
+ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=1379
+# Default login, override with -e APP_USER / -e APP_PASSWORD
+ENV APP_USER=admin APP_PASSWORD=admin
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
 USER node
-EXPOSE 3000
+EXPOSE 1379
 CMD ["node", "server.js"]

@@ -57,10 +57,24 @@ No sign-up, no installation, no paid plan. Your collections are saved in your ow
 git clone https://github.com/USERNAME/dastak.git
 cd dastak
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:1379
 ```
 
 ### Docker
+### Run the Docker image
+
+```bash
+docker run -d -p 127.0.0.1:1379:1379 alizamanian/dastak:latest
+```
+
+`http://localhost:1379` — `admin` / `admin`
+
+```bash
+docker run -d -p 1379:1379 -e APP_USER=myuser -e APP_PASSWORD=a-strong-password alizamanian/dastak:latest
+```
+
+### Docker Compose
+
 ```bash
 cp .env.example .env   # DOMAIN, APP_USER, APP_PASSWORD
 docker compose up -d --build
@@ -83,4 +97,3 @@ File uploads (form-data), GraphQL, WebSocket, Authorization Code flow, Collectio
 [MIT](./LICENSE): free to use, change and share. Contributions are welcome.
 
 <sub>Dastak is an independent project and is not affiliated with Postman.</sub>
-"# dastak" 

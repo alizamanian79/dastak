@@ -1,0 +1,20 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+    environment:
+      APP_USER: ${APP_USER:?set APP_USER in .env}
+      APP_PASSWORD: ${APP_PASSWORD:?set APP_PASSWORD in .env}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN in .env} --to app:3000
+    ports: ["80:80", "443:443"]
+    volumes: ["caddy_data:/data"]
+    depends_on: [app]
+    restart: unless-stopped
+volumes:
+  caddy_data:

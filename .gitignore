@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+*.postman_environment.json
+*.postman_globals.json
+*.backup.json

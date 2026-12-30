@@ -6,7 +6,7 @@
 
 **A free, open-source Postman alternative that runs in your browser.**
 
-### [▶ Try it online](https://YOUR-DASTAK.vercel.app)
+### [▶ Try it online](https://dastak-two.vercel.app/)
 
 **English** | [فارسی](./README.fa.md)
 
@@ -47,14 +47,11 @@ No sign-up, no installation, no paid plan. Your collections are saved in your ow
 1. Click **Collection**, then right-click it and choose **Add request**. Or drop your Postman files on the page.
 2. Enter a URL such as `{{baseUrl}}/users` and press **Send**.
 3. To save a login token, add this under **post-response** (adjust the field name to your API):
-   ```js
-   pm.environment.set('token', pm.response.json().access_token);
-   ```
-4. Use `{{token}}` in the **auth** tab of other requests.
+
 
 ## Run it yourself
 ```bash
-git clone https://github.com/USERNAME/dastak.git
+git clone https://github.com/alizamanian79/dastak.git
 cd dastak
 npm install
 npm run dev      # http://localhost:1379

@@ -6,7 +6,7 @@
 
 **جایگزین رایگان و متن‌باز Postman که در مرورگر اجرا می‌شود.**
 
-### [▶ استفاده‌ی آنلاین](https://YOUR-DASTAK.vercel.app)
+### [▶ استفاده‌ی آنلاین](https://dastak-two.vercel.app/)
 
 [English](./README.md) | **فارسی**
 
@@ -32,20 +32,13 @@
 ۲. آدرس را وارد کنید و دکمه‌ی ارسال را بزنید.
 ۳. برای ذخیره‌ی توکن، در تب بعد از پاسخ بنویسید:
 
-<div dir="ltr">
-
-```js
-pm.environment.set('token', pm.response.json().access_token);
-```
-
-</div>
 
 ## نصب
 
 <div dir="ltr">
 
 ```bash
-git clone https://github.com/USERNAME/dastak.git
+git clone https://github.com/alizamanian79/dastak.git
 cd dastak
 npm install
 npm run dev      # http://localhost:1379

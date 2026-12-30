@@ -12,7 +12,7 @@ FROM ${NODE_IMAGE}
 WORKDIR /app
 ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=1379
 # Default login, override with -e APP_USER / -e APP_PASSWORD
-ENV APP_USER=admin APP_PASSWORD=admin
+ENV PUBLIC_MODE=true
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public

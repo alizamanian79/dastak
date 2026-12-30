@@ -64,13 +64,15 @@ npm run dev      # http://localhost:1379
 ### Run the Docker image
 
 ```bash
-docker run -d -p 127.0.0.1:1379:1379 alizamanian/dastak:latest
+docker run -d -p 1379:1379 alizamanian/dastak:latest
 ```
 
-`http://localhost:1379` — `admin` / `admin`
+`http://localhost:1379`
+
+No password needed. To test APIs on your own machine or network (use `host.docker.internal` instead of `localhost`), run it like this. Keep `127.0.0.1`, so only your computer can reach it:
 
 ```bash
-docker run -d -p 1379:1379 -e APP_USER=myuser -e APP_PASSWORD=a-strong-password alizamanian/dastak:latest
+docker run -d -p 127.0.0.1:1379:1379 -e PUBLIC_MODE=false -e NO_AUTH=true alizamanian/dastak:latest
 ```
 
 ### Docker Compose
@@ -83,7 +85,7 @@ docker compose up -d --build
 ### Free hosting
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/USERNAME/dastak&env=PUBLIC_MODE)
 
-Set `PUBLIC_MODE` to `true` for a public instance, or `false` and add `APP_USER` and `APP_PASSWORD` for a private one.
+Set `PUBLIC_MODE=true` to run without a password.
 
 ## Privacy and security
 - Requests pass through the server running Dastak, so its owner can see them. Do not send real secrets through an instance you do not trust.

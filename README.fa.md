@@ -54,13 +54,15 @@ npm run dev      # http://localhost:1379
 ### اجرای ایمیج داکر
 
 ```bash
-docker run -d -p 127.0.0.1:1379:1379 alizamanian/dastak:latest
+docker run -d -p 1379:1379 alizamanian/dastak:latest
 ```
 
-`http://localhost:1379` — `admin` / `admin`
+`http://localhost:1379`
+
+بدون رمز اجرا می‌شود. برای تست API روی کامپیوتر یا شبکه‌ی خودتان (به جای `localhost` بنویسید `host.docker.internal`) این‌طور اجرا کنید. `127.0.0.1` را حذف نکنید تا فقط کامپیوتر خودتان دسترسی داشته باشد:
 
 ```bash
-docker run -d -p 1379:1379 -e APP_USER=myuser -e APP_PASSWORD=a-strong-password alizamanian/dastak:latest
+docker run -d -p 127.0.0.1:1379:1379 -e PUBLIC_MODE=false -e NO_AUTH=true alizamanian/dastak:latest
 ```
 
 ### Docker Compose
